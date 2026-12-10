@@ -1,0 +1,126 @@
+{
+  "comment": "Sample values for local previews only - not real statistics.",
+  "stats": {
+    "stars": 12,
+    "commits": 1234,
+    "pull_requests": 56,
+    "issues": 7,
+    "contributed_to": 9
+  },
+  "contributions_monthly": [
+    {
+      "month": "Jan 2026",
+      "count": 40
+    },
+    {
+      "month": "Feb 2026",
+      "count": 65
+    },
+    {
+      "month": "Mar 2026",
+      "count": 30
+    },
+    {
+      "month": "Apr 2026",
+      "count": 90
+    },
+    {
+      "month": "May 2026",
+      "count": 120
+    },
+    {
+      "month": "Jun 2026",
+      "count": 80
+    },
+    {
+      "month": "Jul 2026",
+      "count": 45
+    },
+    {
+      "month": "Aug 2026",
+      "count": 60
+    },
+    {
+      "month": "Sep 2026",
+      "count": 110
+    },
+    {
+      "month": "Oct 2026",
+      "count": 150
+    },
+    {
+      "month": "Nov 2026",
+      "count": 175
+    },
+    {
+      "month": "Dec 2026",
+      "count": 95
+    }
+  ],
+  "languages": [
+    {
+      "name": "Python",
+      "repositories": 9,
+      "commits": 620
+    },
+    {
+      "name": "JavaScript",
+      "repositories": 5,
+      "commits": 310
+    },
+    {
+      "name": "Go",
+      "repositories": 3,
+      "commits": 140
+    },
+    {
+      "name": "Rust",
+      "repositories": 4,
+      "commits": 95
+    },
+    {
+      "name": "Java",
+      "repositories": 2,
+      "commits": 60
+    },
+    {
+      "name": "C",
+      "repositories": 2,
+      "commits": 25
+    }
+  ],
+  "profile": {
+    "organizations": [
+      "octo-org"
+    ],
+    "joined": 2019,
+    "location": "Sample City",
+    "time_zone": "Europe/Warsaw"
+  },
+  "commits_hourly": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    5,
+    12,
+    18,
+    22,
+    15,
+    9,
+    14,
+    20,
+    25,
+    19,
+    11,
+    8,
+    14,
+    21,
+    26,
+    17,
+    6
+  ]
+}

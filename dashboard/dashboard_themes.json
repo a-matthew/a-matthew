@@ -1,0 +1,35 @@
+{
+  "base": {
+    "light": {
+      "background": "#C6C2B6",
+      "foreground": "#2E211B"
+    },
+    "dark": {
+      "background": "#2E211B",
+      "foreground": "#C6C2B6"
+    }
+  },
+  "tones": {
+    "ranks": [
+      22,
+      38,
+      54,
+      68,
+      82
+    ],
+    "chart_line": 35,
+    "chart_area": 85
+  },
+  "themes": {
+    "dune": {
+      "light": "#886644",
+      "dark": "#BA8B44"
+    }
+  },
+  "alternatives": {
+    "savanna": {
+      "light": "#617329",
+      "dark": "#9FAC77"
+    }
+  }
+}

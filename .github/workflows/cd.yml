@@ -1,0 +1,51 @@
+# ================================
+# Name: 'a-matthew'/.github/workflows/cd.yml
+# Source: https://github.com/a-matthew/a-matthew
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Year: 2026
+# ================================
+
+name: "CD Orchestrator"
+
+on:
+  schedule:
+    - cron: "0 20 * * 1"
+  workflow_dispatch:
+    inputs:
+      runtime_theme:
+        type: choice
+        description: Theme
+        default: dune
+        options:
+          - dune
+
+run-name: "${{ format('CD - Running {0} a-matthew build', github.event_name == 'schedule' && 'automatic' || 'manual') }}"
+
+permissions: {} # The lowest permissions
+
+concurrency:
+  group: cards
+  cancel-in-progress: false
+
+jobs:
+  cd-check:
+    name: "A-Matthew: Check ${{ github.ref_name }}"
+    runs-on: ubuntu-24.04
+    steps:
+      - id: gitBranchCheck
+        name: "Git: Branch check"
+        shell: bash
+        if: ${{ !contains(fromJSON('["trunk", "main"]'), github.ref_name) }}
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "::error::This workflow runs only from trunk or main, not '$BRANCH'."
+          exit 1
+  cd-build:
+    name: "A-Matthew"
+    needs: cd-check
+    permissions:
+      contents: write
+    uses: ./.github/workflows/amatthew-build.yml
+    with:
+      runtime_theme: ${{ inputs.runtime_theme || 'dune' }}

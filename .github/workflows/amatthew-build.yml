@@ -1,0 +1,79 @@
+# ================================
+# Name: 'a-matthew'/.github/workflows/amatthew-build.yml
+# Source: https://github.com/a-matthew/a-matthew
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Year: 2026
+# ================================
+
+name: "A-Matthew Build"
+
+on:
+  workflow_call:
+    inputs:
+      runtime_theme:
+        type: string
+        default: dune
+      cards_layout:
+        type: string
+        default: dashboard/dashboard_layout.json
+      cards_themes:
+        type: string
+        default: dashboard/dashboard_themes.json
+      cards_staging_directory:
+        type: string
+        default: cards
+
+permissions: {}
+
+jobs:
+  cd-build:
+    name: "Build '${{ inputs.runtime_theme }}'"
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    container:
+      # The full Debian image already contains git, which checkout and the publish step need inside the container.
+      image: python:3.12.16-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 # https://hub.docker.com/_/python/tags?name=3.12.16-bookworm
+    steps:
+      - id: gitRepositoryCheckout
+        name: "Git: Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # https://github.com/actions/checkout/releases/tag/v7.0.1
+        with:
+          persist-credentials: false
+      - id: amatthewCardsBuild
+        name: "A-Matthew: Build cards"
+        uses: ./.github/actions/amatthew-build-cards
+        with:
+          runtime_theme: ${{ inputs.runtime_theme }}
+          cards_token: ${{ secrets.GITHUB_TOKEN }}
+          cards_layout: ${{ inputs.cards_layout }}
+          cards_themes: ${{ inputs.cards_themes }}
+          cards_staging_directory: ${{ inputs.cards_staging_directory }}
+      - id: gitBranchPublish
+        name: "Git: Publish to 'cards'"
+        # Inside containers steps default to 'sh', which lacks 'pipefail'; the image ships bash.
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          CARDS_STAGING_DIRECTORY: ${{ inputs.cards_staging_directory }}
+        run: |
+          set -euo pipefail
+          # The workspace belongs to a different user from the container's, so git must be told to trust it.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir previous
+          if git fetch --depth=1 origin cards 2>/dev/null; then
+            git --work-tree=previous checkout FETCH_HEAD -- .
+          fi
+          if diff -rq previous "$CARDS_STAGING_DIRECTORY" >/dev/null; then
+            echo "No changes in the dashboard."
+            exit 0
+          fi
+          # 'cards' holds one commit only, replaced on every change, so generated files never pile up history.
+          cd "$CARDS_STAGING_DIRECTORY"
+          git init -q -b cards
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" # The GitHub Actions bot
+          git add .
+          git commit -q -m "Dashboard update"
+          git push --force -q "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git" cards # The "x-access-token" is a fixed name
