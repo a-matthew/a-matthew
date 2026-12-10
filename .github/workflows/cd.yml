@@ -34,7 +34,7 @@ jobs:
     steps:
       - id: gitBranchCheck
         name: "Git: Branch check"
-        if: ${{ !contains(fromJSON('["trunk", "main"]'), github.ref_name) }}
+        if: ${{ !contains(fromJSON('["trunk", "main", "feature/am"]'), github.ref_name) }}
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
