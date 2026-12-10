@@ -64,37 +64,37 @@
       "commits": 620
     },
     {
-      "name": "HCL",
+      "name": "JavaScript",
       "repositories": 5,
       "commits": 310
     },
     {
-      "name": "TypeScript",
+      "name": "Go",
       "repositories": 3,
       "commits": 140
     },
     {
-      "name": "Shell",
+      "name": "Rust",
       "repositories": 4,
       "commits": 95
     },
     {
-      "name": "OpenSCAD",
+      "name": "Java",
       "repositories": 2,
       "commits": 60
     },
     {
-      "name": "Dockerfile",
+      "name": "C",
       "repositories": 2,
       "commits": 25
     }
   ],
   "profile": {
     "organizations": [
-      "a-mcorp"
+      "octo-org"
     ],
     "joined": 2019,
-    "location": "Central Europe",
+    "location": "Sample City",
     "time_zone": "Europe/Warsaw"
   },
   "commits_hourly": [
