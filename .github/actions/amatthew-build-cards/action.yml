@@ -1,0 +1,47 @@
+# ================================
+# Name: 'a-matthew'/.github/actions/amatthew-build-cards/action.yml
+# Source: https://github.com/a-matthew/a-matthew
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Year: 2026
+# ================================
+
+name: A-Matthew Build Cards
+description: Fetches public GitHub statistics and renders the profile dashboard as SVGs.
+
+inputs:
+  runtime_theme:
+    description: Name of the theme to render.
+    required: true
+  cards_token:
+    description: Token for GitHub's GraphQL API (public data).
+    required: true
+  cards_layout:
+    description: Path to the layout file (user, owners, time zone, tiles).
+    required: true
+  cards_themes:
+    description: Path to the themes file (base pair, tones, accents).
+    required: true
+  cards_staging_directory:
+    description: Directory for the data file and the generated SVGs.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - id: pythonDataFetch
+      name: "Python: Fetch data"
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.cards_token }}
+        CARDS_LAYOUT: ${{ inputs.cards_layout }}
+        CARDS_STAGING_DIRECTORY: ${{ inputs.cards_staging_directory }}
+      run: python3 -I "$GITHUB_ACTION_PATH/dashboard_data_fetch.py" --layout "$CARDS_LAYOUT" --output "$CARDS_STAGING_DIRECTORY/data.json"
+    - id: pythonDashboardRender
+      name: "Python: Render dashboard"
+      shell: bash
+      env:
+        CARDS_LAYOUT: ${{ inputs.cards_layout }}
+        CARDS_THEMES: ${{ inputs.cards_themes }}
+        RUNTIME_THEME: ${{ inputs.runtime_theme }}
+        CARDS_STAGING_DIRECTORY: ${{ inputs.cards_staging_directory }}
+      run: python3 -I "$GITHUB_ACTION_PATH/dashboard_generate.py" --layout "$CARDS_LAYOUT" --data "$CARDS_STAGING_DIRECTORY/data.json" --themes "$CARDS_THEMES" --theme "$RUNTIME_THEME" --output "$CARDS_STAGING_DIRECTORY"

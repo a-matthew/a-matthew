@@ -1,0 +1,37 @@
+# ================================
+# Name: 'a-python-template'/pyproject.toml
+# Source: https://github.com/a-mcorp/a-python-template
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Year: 2026
+# ================================
+
+# https://peps.python.org/pep-0518/
+
+[tool.ruff]
+target-version = "py312" # Python 3.12 matches the pinned container image in 'amatthew-build.yml'.
+line-length = 88
+indent-width = 4
+
+[tool.ruff.format]
+# Black-compatible formatting
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+docstring-code-format = false
+line-ending = "auto"
+
+[tool.ruff.lint]
+# Enable the isort rules.
+extend-select = ["I"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+show_error_codes = true
+no_implicit_optional = true
+warn_unused_ignores = true
