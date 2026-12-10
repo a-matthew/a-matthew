@@ -452,7 +452,7 @@ def card_languages_render(data: dict, theme: Theme, box: Box) -> str:
             f'<circle cx="{coordinate_format(x + 3.5)}" cy="{y - 3.5}" r="3.5" '
             f'fill="{colour}" fill-opacity="{opacity}"/>'
             f'<text x="{coordinate_format(x + 11)}" y="{y}" font-size="9.5" '
-            f'fill="{theme.foreground}">{escape(name)}</text>'
+            f'fill="{theme.foreground}">{escape(names_fit([name], column_width - 6))}</text>'
         )
     return card_frame_render(box, theme, "Languages") + rings + "".join(rows)
 
@@ -480,7 +480,7 @@ def card_profile_render(data: dict, theme: Theme, box: Box) -> str:
     rows = (
         ("Organizations", names_fit(profile["organizations"], 110)),
         ("Joined GitHub", str(profile["joined"])),
-        ("Location", profile["location"]),
+        ("Location", names_fit([profile["location"]], 110) if profile["location"] else ""),
     )
     texts = []
     for index, (label, value) in enumerate(rows):

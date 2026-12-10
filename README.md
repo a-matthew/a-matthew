@@ -40,5 +40,5 @@ My projects live in [a-mcorp](https://github.com/a-mcorp).
 ---
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/a-matthew/a-matthew/cards/dashboard_dune_dark.svg">
-  <img alt="Profile dashboard: profile details and commits by hour, stats with the monthly contributions, and languages by commits and repositories" src="https://raw.githubusercontent.com/a-matthew/a-matthew/cards/dashboard_dune_light.svg">
+  <img width="100%" alt="Profile dashboard: profile details and commits by hour, stats with the monthly contributions, and languages by commits and repositories" src="https://raw.githubusercontent.com/a-matthew/a-matthew/cards/dashboard_dune_light.svg">
 </picture>
