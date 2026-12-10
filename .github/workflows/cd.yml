@@ -19,7 +19,7 @@ on:
         options:
           - dune
 
-run-name: "${{ format('CD - Running {0} dashboard update', github.event_name == 'schedule' && 'automatic' || 'manual') }}"
+run-name: "${{ format('CD - Running {0} a-matthew build', github.event_name == 'schedule' && 'automatic' || 'manual') }}"
 
 permissions: {} # The lowest permissions
 
@@ -34,6 +34,7 @@ jobs:
     steps:
       - id: gitBranchCheck
         name: "Git: Branch check"
+        shell: bash
         if: ${{ !contains(fromJSON('["trunk", "main", "feature/am"]'), github.ref_name) }}
         env:
           BRANCH: ${{ github.ref_name }}

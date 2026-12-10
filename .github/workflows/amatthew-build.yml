@@ -27,7 +27,7 @@ permissions: {}
 
 jobs:
   cd-build:
-    name: "Build ${{ inputs.runtime_theme }}"
+    name: "Build '${{ inputs.runtime_theme }}'"
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -51,6 +51,8 @@ jobs:
           cards_staging_directory: ${{ inputs.cards_staging_directory }}
       - id: gitBranchPublish
         name: "Git: Publish to 'cards'"
+        # Inside containers steps default to 'sh', which lacks 'pipefail'; the image ships bash.
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
