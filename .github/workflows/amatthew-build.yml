@@ -22,6 +22,11 @@ on:
       cards_staging_directory:
         type: string
         default: cards
+    secrets:
+      DOCKERHUB_USERNAME:
+        required: true
+      DOCKERHUB_TOKEN:
+        required: true
 
 permissions: {}
 
@@ -34,6 +39,9 @@ jobs:
     container:
       # The full Debian image already contains git, which checkout and the action's publish step need inside the container.
       image: python:3.12.16-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 # https://hub.docker.com/_/python/tags?name=3.12.16-bookworm
+      credentials:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - id: gitRepositoryCheckout
         name: "Git: Checkout"

@@ -47,5 +47,8 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/amatthew-build.yml
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     with:
       runtime_theme: ${{ inputs.runtime_theme || 'dune' }}
