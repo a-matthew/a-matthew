@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       - id: acardsBuild
         name: "A-Cards: Build cards"
-        uses: a-mcorp/a-cards@b0a415024a60df397b32dc9a9124a138befd301e # feature/am (test)
+        uses: a-mcorp/a-cards@c46f6a0b85036fa2f5aaefff2c64df9cf6635d2c # https://github.com/a-mcorp/a-cards/releases/tag/v1.0.0
         with:
           runtime_theme: ${{ inputs.runtime_theme }}
           cards_token: ${{ secrets.GITHUB_TOKEN }}
