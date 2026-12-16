@@ -1,0 +1,14 @@
+{
+  "user": "a-matthew",
+  "owners": ["a-matthew", "a-mcorp"],
+  "time_zone": "Europe/Warsaw",
+  "columns": 3,
+  "cell_width": 160,
+  "cell_height": 100,
+  "gap": 10,
+  "tiles": [
+    {"card": "profile", "x": 0, "y": 0, "column_span": 3, "row_span": 1},
+    {"card": "stats", "x": 0, "y": 1, "column_span": 2, "row_span": 2},
+    {"card": "languages", "x": 2, "y": 1, "column_span": 1, "row_span": 2}
+  ]
+}

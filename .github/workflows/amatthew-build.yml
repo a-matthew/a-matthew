@@ -1,0 +1,51 @@
+# ================================
+# Name: 'a-matthew'/.github/workflows/amatthew-build.yml
+# Source: https://github.com/a-matthew/a-matthew
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Year: 2026
+# ================================
+
+name: "A-Matthew Build"
+
+on:
+  workflow_call:
+    inputs:
+      runtime_theme:
+        type: string
+        default: dune
+      cards_layout:
+        type: string
+        default: dashboard/dashboard_layout.json
+      cards_branch:
+        type: string
+        default: cards
+      cards_staging_directory:
+        type: string
+        default: cards
+
+permissions: {}
+
+jobs:
+  cd-build:
+    name: "Build '${{ inputs.runtime_theme }}'"
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    container:
+      # The full Debian image already contains git, which checkout and the action's publish step need inside the container.
+      image: python:3.12.16-bookworm@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7 # https://hub.docker.com/_/python/tags?name=3.12.16-bookworm
+    steps:
+      - id: gitRepositoryCheckout
+        name: "Git: Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # https://github.com/actions/checkout/releases/tag/v7.0.1
+        with:
+          persist-credentials: false
+      - id: acardsBuild
+        name: "A-Cards: Build cards"
+        uses: a-mcorp/a-cards@b0a415024a60df397b32dc9a9124a138befd301e # feature/am (test)
+        with:
+          runtime_theme: ${{ inputs.runtime_theme }}
+          cards_token: ${{ secrets.GITHUB_TOKEN }}
+          cards_layout: ${{ inputs.cards_layout }}
+          cards_staging_directory: ${{ inputs.cards_staging_directory }}
+          cards_branch: ${{ inputs.cards_branch }}
